@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><title>KEMUDJA | Admin</title>
+<style>
+    body { background: #000; color: #0f0; font-family: monospace; display: flex; }
+    .col { flex: 1; padding: 20px; border: 1px solid #222; height: 100vh; overflow: auto; }
+</style>
+<meta http-equiv="refresh" content="5"></head>
+<body>
+    <div class="col">
+        <h3>MEMBRES DU RÉSEAU</h3>
+        <% members.forEach(m => { %>
+            <p><%= m.pseudo %> | <%= m.businessName %> 
+           <form action="/delete/<%= m.pseudo %>" method="POST" onsubmit="return confirm('Supprimer ce membre ?')">
+    <button type="submit" style="background:red; color:white; border:none; cursor:pointer;">Supprimer</button>
+</form>
+</p>
+        <% }) %>
+    </div>
+    <div class="col">
+        <h3>LOGS TEMPS RÉEL (KEMET2026)</h3>
+        <% logs.forEach(l => { %>
+            <div>[<%= l.time %>] <%= l.action %></div>
+        <% }) %>
+    </div>
+<a href="/admin-logout" style="color: #e74c3c; float: right;">Quitter l'administration</a>
+
+</body></html>

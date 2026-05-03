@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>KEMUDJA | Réseau Panafricain</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { background: #000; color: #fff; font-family: 'Segoe UI', sans-serif; margin: 0; padding-bottom: 30px; }
+        .banner { background: linear-gradient(90deg, #27ae60 0%, #e74c3c 100%); padding: 30px 15px; text-align: center; }
+        h1 { color: #f1c40f; margin: 0; font-size: 1.8em; text-shadow: 2px 2px #000; letter-spacing: 2px; }
+        
+        /* Stats Bar */
+        .stats-bar { display: flex; justify-content: space-around; background: #111; padding: 10px; font-size: 0.75em; border-bottom: 1px solid #333; color: #888; }
+        .stats-bar b { color: #f1c40f; }
+        .online-dot { color: #27ae60; }
+
+        .container { max-width: 450px; margin: -15px auto 0; background: #1a1a1a; border-radius: 12px 12px 0 0; border: 1px solid #333; overflow: hidden; min-height: 80vh; }
+        
+        /* Tabs */
+        .tabs { display: flex; border-bottom: 1px solid #333; background: #111; }
+        .tab { flex: 1; padding: 15px; text-align: center; cursor: pointer; color: #666; font-weight: bold; font-size: 0.9em; transition: 0.3s; }
+        .tab.active { color: #f1c40f; border-bottom: 3px solid #f1c40f; background: #1a1a1a; }
+        
+        .content { padding: 15px; display: none; }
+        .content.active { display: block; }
+
+        /* Search & Filters */
+        input, select, textarea { width: 100%; padding: 12px; margin: 5px 0; background: #111; border: 1px solid #333; color: #fff; border-radius: 8px; box-sizing: border-box; }
+        
+        /* Member Cards */
+        .card { display: flex; align-items: center; background: #222; padding: 12px; margin-bottom: 10px; border-radius: 10px; border: 1px solid #333; cursor: pointer; }
+        .card-logo { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; margin-right: 15px; border: 1px solid #444; }
+        .card-info { flex: 1; }
+        
+        /* Badges Secteurs */
+        .badge { font-size: 0.65em; padding: 3px 8px; border-radius: 4px; font-weight: bold; display: inline-block; margin-top: 5px; color: #fff; }
+        .s-agro { background: #27ae60; } .s-resto { background: #e67e22; } .s-art { background: #a35200; }
+        .s-sante { background: #e91e63; } .s-educ { background: #2980b9; } .s-info { background: #8e44ad; }
+        .s-comm { background: #16a085; } .s-trans { background: #34495e; } .s-fin { background: #d4af37; color: #000; }
+
+        /* Profile View */
+        .slider { display: flex; overflow-x: auto; gap: 10px; padding: 10px 0; scroll-snap-type: x mandatory; }
+        .slider img { width: 85%; height: 200px; object-fit: cover; border-radius: 10px; flex-shrink: 0; scroll-snap-align: start; }
+        .btn-call { display: block; background: #27ae60; color: #fff; text-align: center; padding: 16px; text-decoration: none; border-radius: 10px; font-weight: bold; margin-top: 15px; }
+        
+        .admin-footer { text-align: center; padding: 20px; font-size: 0.7em; }
+        .admin-footer a { color: #333; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <div class="banner" style="background: linear-gradient(135deg, #0f3d24 0%, #6e1a12 100%); position: relative; overflow: hidden;">
+    <!-- Effet de grain ou de reflet optionnel -->
+    <div style="position: absolute; top:0; left:0; width:100%; height:100%; background: url('https://transparenttextures.com'); opacity: 0.1;"></div>
+    <h1 style="position: relative; z-index: 1;">KEMUDJA NETWORK</h1>
+</div>
+
+    
+    <div class="stats-bar">
+        <span>Membres: <b><%= members.length %></b></span>
+        <span><span class="online-dot">●</span> Online: <b><%= Math.floor(Math.random() * 5) + 1 %></b></span>
+    </div>
+
+    <div class="container">
+        <% if (viewMember) { %>
+            <!-- VUE PROFIL -->
+            <div class="content active">
+                <button onclick="window.location='/'" style="background:none; color:#f1c40f; border:none; padding:0; cursor:pointer; margin-bottom:15px;">← REVENIR À L'ANNUAIRE</button>
+                <div style="text-align:center;">
+                    <img src="/uploads/<%= viewMember.logo %>" width="100" height="100" style="border-radius:50%; border: 3px solid #f1c40f; object-fit:cover;">
+                    <h2 style="color:#f1c40f; margin:10px 0 5px 0;"><%= viewMember.businessName %></h2>
+                    <p style="color:#888; margin:0;">📍 <%= viewMember.city %>, <%= viewMember.country %></p>
+                </div>
+                <div class="slider">
+                    <% viewMember.photos.forEach(p => { %> <img src="/uploads/<%= p %>"> <% }) %>
+                </div>
+                <p style="font-size:0.95em; line-height:1.5; color:#ccc;"><%= viewMember.description %></p>
+                <a href="/call/<%= viewMember.pseudo %>" class="btn-call">☎ APPELER MAINTENANT</a>
+                
+                <form action="/rate/<%= viewMember.pseudo %>" method="POST" style="margin-top:25px; padding-top:15px; border-top:1px solid #333; text-align:center;">
+                    <span style="font-size:0.8em; color:#888;">Attribuer des points : </span>
+                    <select name="note" style="width:70px; display:inline-block; margin:0 10px;"><% for(let i=1;i<=10;i++){ %><option><%=i%></option><%}%></select>
+                    <button type="submit" style="width:auto; padding:10px 20px; background:#f1c40f; color:#000; font-weight:bold; border:none; border-radius:5px; cursor:pointer;">VOTER</button>
+                </form>
+            </div>
+
+        <% } else { %>
+            <!-- TABS PRINCIPAUX -->
+            <div class="tabs">
+                <div class="tab active" onclick="swTab(event, 'annuaire')">ANNUAIRE</div>
+                <div class="tab" onclick="swTab(event, 'monbiz')">MON BIZ</div>                
+				<div class="tab" onclick="swTab(event, 'forum')">FORUM</div>
+            </div>
+
+            <!-- ONGLET ANNUAIRE -->
+            <div id="annuaire" class="content active">
+                <input type="text" id="srch" placeholder="🔍 Rechercher entreprise, ville..." onkeyup="filter()">
+                <select id="fltr" onchange="filter()">
+    <option value="">Tous les secteurs</option>
+    <option>Restauration - Shopping</option>
+    <option>Artisanat - Bricolage</option>
+    <option>Santé - Médecine</option>
+    <option>Social - éducatif</option>
+    <option>Informatique - Comm</option>
+    <option>Commerce - Juridique</option>
+    <option>Transport & Logistique</option>
+    <option>Finance & Business</option>
+                </select>
+
+                <div id="list" style="margin-top:15px;">
+                    <% members.forEach(m => { 
+                        let sCls = 's-agro';
+                        if(m.sector.includes('Restau')) sCls='s-resto';
+                        else if(m.sector.includes('Artisanat')) sCls='s-art';
+                        else if(m.sector.includes('Santé')) sCls='s-sante';
+                        else if(m.sector.includes('éducatif')) sCls='s-educ';
+                        else if(m.sector.includes('Informatique')) sCls='s-info';
+                        else if(m.sector.includes('Commerce')) sCls='s-comm';
+                        else if(m.sector.includes('Transport')) sCls='s-trans';
+                        else if(m.sector.includes('Finance')) sCls='s-fin';
+                    %>
+                        <div class="card" onclick="window.location='/?view=<%= m.pseudo %>'" data-info="<%= m.businessName %> <%= m.city %>" data-sect="<%= m.sector %>">
+                            <img src="/uploads/<%= m.logo %>" class="card-logo">
+                            <div class="card-info">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <strong style="color:#f1c40f; font-size:0.95em;"><%= m.businessName %></strong>
+                                    <span style="color:#27ae60; font-size:0.75em; font-weight:bold;"><%= m.score %> pts</span>
+                                </div>
+                                <div style="color:#666; font-size:0.8em; margin-bottom:4px;">📍 <%= m.city %></div>
+                                <span class="badge <%= sCls %>"><%= m.sector %></span>
+                            </div>
+                        </div>
+                    <% }) %>
+                </div>
+            </div>
+
+            <!-- ONGLET MON BIZNESS -->
+            <div id="monbiz" class="content">
+                <form action="/update" method="POST" enctype="multipart/form-data">
+                    <h3 style="color:#f1c40f; margin-top:0;">Gérer mon bizness</h3>
+                    <input type="text" name="businessName" value="<%= user.businessName %>" placeholder="Nom Entreprise" required>
+                    <input type="text" name="city" value="<%= user.city %>" placeholder="Ville" required>
+                    <input type="tel" name="whatsapp" value="<%= user.whatsapp %>" placeholder="Numéro WhatsApp" required>
+                    <textarea name="description" rows="4" placeholder="Votre descriptif (500 car. max)"><%= user.description %></textarea>
+                    
+                    <p style="font-size:0.75em; color:#666; margin:10px 0 0 0;">Modifier le Logo :</p>
+                    <input type="file" name="logo">
+                    
+                    <p style="font-size:0.75em; color:#666; margin:10px 0 0 0;">Nouvelles Photos Services :</p>
+                    <input type="file" name="photos" multiple>
+                    
+                    <button type="submit" style="background:#f1c40f; color:#000;">ENREGISTRER LES MODIFICATIONS</button>
+                </form>
+                <div style="text-align:center; margin-top:30px;">
+                    <a href="/logout" style="color:#e74c3c; font-size:0.85em; text-decoration:none;">Se déconnecter de Kemudja</a>
+                </div>
+            </div>
+			
+            <!-- ONGLET FORUMS -->
+            <div id="forum" class="content">
+                  <div style="text-align:center; margin-top:30px;">
+				  <i>Une braise séparée du foyer originel s'éteint progressivement, si elle n'est pas entretenue par la construction d'un nouveau foyer.<br/>
+				  <center align= "right">S.M. Pr Mbonji</center></i>
+						<div style="text-align:center; margin-top:30px;">
+						<br/><br/>
+						<a href="/logout" style="color:#e74c3c; font-size:0.85em; text-decoration:none;">Se déconnecter de Kemudja</a>
+						</div>
+                  </div>
+            </div>
+
+        <% } %>
+    </div>
+
+    <div class="admin-footer">
+      <a href="/admin-login">Accès KEMET</a>
+    </div>
+
+    <script>
+        function swTab(e, id) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+            e.currentTarget.classList.add('active');
+            document.getElementById(id).classList.add('active');
+        }
+
+        function filter() {
+            const s = document.getElementById('srch').value.toLowerCase();
+            const f = document.getElementById('fltr').value;
+            document.querySelectorAll('.card').forEach(c => {
+                const txt = c.dataset.info.toLowerCase();
+                const sc = c.dataset.sect;
+                c.style.display = (txt.includes(s) && (f=='' || sc==f)) ? 'flex' : 'none';
+            });
+        }
+// Ajoute ceci dans ton bloc <script>
+document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => {
+        // Affiche un overlay de chargement immédiat
+        const loader = document.createElement('div');
+        loader.style = "position:fixed; top:0; left:0; width:100%; height:3px; background:linear-gradient(90deg, #27ae60, #f1c40f, #e74c3c); z-index:1000; animation: loading 1s infinite;";
+        document.body.appendChild(loader);
+    });
+});
+
+    </script>
+</body>
+</html>

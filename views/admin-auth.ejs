@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KEMUDJA | Admin Auth</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { background: #000; color: #fff; font-family: monospace; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .login-card { background: #1a1a1a; padding: 30px; border-radius: 10px; border: 1px solid #e74c3c; text-align: center; width: 300px; }
+        input { width: 100%; padding: 12px; margin: 15px 0; background: #000; border: 1px solid #444; color: #0f0; text-align: center; }
+        button { width: 100%; padding: 12px; background: #e74c3c; color: white; border: none; cursor: pointer; font-weight: bold; }
+        a { color: #555; text-decoration: none; font-size: 0.8em; margin-top: 15px; display: block; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h2 style="color: #e74c3c;">ACCÈS KEMET</h2>
+        <form action="/admin-login" method="POST">
+            <input type="password" name="adminPass" placeholder="Mot de passe Admin" required autofocus>
+            <button type="submit">DÉVERROUILLER</button>
+        </form>
+        <a href="/">← Retour au site</a>
+    </div>
+</body>
+</html>
